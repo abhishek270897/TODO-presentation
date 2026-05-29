@@ -1,0 +1,162 @@
+/* Basic reset so spacing behaves consistently across browsers. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Full-height page helps center the todo card vertically and horizontally. */
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+/* Main page styling for layout, background, and default text. */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(
+    circle,
+    rgba(238, 174, 202, 1) 0%,
+    rgba(94, 153, 222, 1) 100%
+  );
+  color: #ffffff;
+  padding: 20px;
+  justify-content: center;
+    align-items: center;
+    display: flex;
+}
+
+/* The main app card that holds the input and the todo list. */
+.todoContainer {
+  background-color: rgba(255, 255, 255, 0.12);
+  padding: 32px 24px;
+  border-radius: 16px;
+  width: min(100%, 520px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* Reduced gap so elements sit beautifully together */
+}
+
+/* Page heading for context. */
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.todoheading {
+  text-align: center; /* Centers the text inside the card */
+  color: #d41919;
+  margin-bottom: 10px;
+  flex-direction: column;
+}
+
+/* FIXED: Changed from .todoinputContainer to match HTML case sensitivity */
+.todoInputContainer {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Input styling updated to match the current HTML structure. */
+input[type="text"] {
+  flex: 1; /* Allows input to take up remaining horizontal space */
+  padding: 10px;
+  background-color: transparent;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  outline: 2px solid white;
+}
+
+input[type="text"]::placeholder {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Shared button styling for actions like adding a task. */
+button {
+  min-width: 110px;
+  padding: 10px;
+  background-color: #23ea006f;
+  border: none;
+  border-radius: 5px;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+#addTaskBtn {
+  align-self: flex-start;
+}
+
+button:hover {
+  background-color: #3700b3;
+}
+
+/* Remove default bullet styling and separate the list from the controls. */
+ul {
+  list-style-type: none;
+  padding: 0;
+  margin-top: 8px;
+}
+
+/* Each list item visually represents one todo task. */
+li {
+  background: radial-gradient(
+    circle,
+    rgba(94, 153, 222, 1) 100%,
+    rgba(238, 174, 202, 1) 0%
+  );
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 2px solid whitesmoke;
+  color: #d32f2f;
+  gap: 12px;
+}
+
+/* Only the task text should be crossed out when the task is completed. */
+li.completed .todo-text {
+  text-decoration: line-through;
+  text-decoration-thickness: 3px;
+  opacity: 0.7;
+}
+
+/* Match the clickable text element added in the script. */
+.todo-text {
+  font-size: clamp(16px, 2vw, 24px);
+  flex: 1;
+  cursor: pointer;
+  word-break: break-word;
+}
+
+/* Delete button styling for each todo row. */
+li button {
+  background-color: #d32f2f;
+  border: none;
+  padding: 10px;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+li button:hover {
+  background-color: #b71c1c;
+}
+
+/* Small-screen layout keeps the app usable on mobile devices. */
+@media (max-width: 520px) {
+  .todoInputContainer {
+    flex-direction: column; /* Stack input and button vertically on mobile screens */
+  }
+  
+  button {
+    width: 100%;
+  }
+}
